@@ -14,6 +14,12 @@ RUN pip install --upgrade pip && \
 
 WORKDIR /var/www/excelgen
 COPY . .
+
+RUN adduser \
+    --disabled-password \
+    finmars
+USER finmars
+
 EXPOSE 80
 
 ENTRYPOINT ["/usr/local/bin/gunicorn"]
