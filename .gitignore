@@ -3,7 +3,9 @@ file.pdf
 data-default.json
 page.html
 portal_files
+venv
 
 app.pyc
+
 
 __pycache__

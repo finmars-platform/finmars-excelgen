@@ -1,15 +1,16 @@
-FROM ubuntu:20.04
+FROM python:3.10-alpine
 
-RUN sed 's/main$/main universe/' -i /etc/apt/sources.list
-RUN apt-get update
-RUN DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends
+RUN apk update && apk add --no-cache \
+    build-base \
+    python3-dev \
+    openssl-dev \
+    libxrender \
+    wget \
+    && rm -rf /var/cache/apk/*
 
-RUN DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential xorg libssl-dev libxrender-dev wget gdebi
-
-RUN apt-get install -y python3-pip
-RUN pip3 install werkzeug executor gunicorn
-RUN pip3 install PyExcelerate
-RUN pip3 install pyyaml
+COPY requirements.txt .
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
 
 WORKDIR /var/www/excelgen
 COPY . .

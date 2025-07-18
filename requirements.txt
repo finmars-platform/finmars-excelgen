@@ -1,0 +1,14 @@
+coloredlogs==15.0.1
+executor==23.2
+fasteners==0.19
+gunicorn==23.0.0
+humanfriendly==10.0
+Jinja2==3.1.6
+MarkupSafe==3.0.2
+packaging==25.0
+property-manager==3.0
+PyExcelerate==0.13.0
+PyYAML==6.0.2
+six==1.17.0
+verboselogs==1.7
+Werkzeug==3.1.3
