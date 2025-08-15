@@ -32,7 +32,7 @@ jobs:
           TAG="${{ inputs.version }}"
           docker buildx build \
             --push \
-            --platform linux/amd64,linux/arm64  \
+            --platform linux/amd64 \
             --tag ${{ secrets.CI_REGISTRY_IMAGE }}:${{ github.sha }} \
             --sbom=true \
             --provenance=true \
