@@ -20,8 +20,8 @@ RUN adduser \
     finmars
 USER finmars
 
-EXPOSE 80
+EXPOSE 8080
 
 ENTRYPOINT ["/usr/local/bin/gunicorn"]
 
-CMD [ "-b", "0.0.0.0:80", "--log-file", "-", "app:application", "--reload", "--log-level", "DEBUG", "--timeout", "90"]
+CMD [ "-b", "0.0.0.0:8080", "--log-file", "-", "app:application", "--reload", "--log-level", "DEBUG", "--timeout", "90"]
